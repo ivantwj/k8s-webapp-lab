@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-webapp-lab
+  labels:
+    app: k8s-webapp-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: k8s-webapp-lab
+  template:
+    metadata:
+      labels:
+        app: k8s-webapp-lab
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: k8s-webapp-lab
+          image: MY_ACR_IMAGE_PLACEHOLDER
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
