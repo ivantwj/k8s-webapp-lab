@@ -4,13 +4,22 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.get('/', (req, res) => {
-  res.send('Hello from k8s-webapp-lab running on Kubernetes!');
+  res.send(`
+Hello from Kubernetes WebApp!
+Version: v1.0
+Pod: ${process.env.HOSTNAME}
+Time: ${new Date().toISOString()}
+Update code → Pipeline deploys v2 automatically!
+`);
 });
 
 app.get('/health', (req, res) => {
-  res.status(200).send('OK');
+  res.json({
+    status: 'UP',
+    version: '1.0'
+  });
 });
 
 app.listen(port, () => {
-  console.log(`Web app listening on port ${port}`);
+  console.log(`Server on port ${port}`);
 });
