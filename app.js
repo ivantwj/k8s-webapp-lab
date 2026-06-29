@@ -6,10 +6,10 @@ const port = process.env.PORT || 3000;
 app.get('/', (req, res) => {
   res.send(`
 Hello from Kubernetes WebApp!
-Version: v1.0
+Version: v2.0 - Updated via CI/CD Pipeline!
 Pod: ${process.env.HOSTNAME}
 Time: ${new Date().toISOString()}
-Update code → Pipeline deploys v2 automatically!
+Updated successfully by Jenkins CI/CD pipeline!
 `);
 });
 
